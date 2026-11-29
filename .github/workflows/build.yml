@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   android:
@@ -36,7 +36,24 @@ jobs:
         run: |
           godot --headless --verbose --export-debug "iOS Xcode" build/zoopaloola-xcode.zip
           cd build
-          zip -qr zoopaloola-xcode.zip zoopaloola-xcode zoopaloola-xcode.xcodeproj zoopaloola-xcode.xcframework
+          zip -qr zoopaloola-xcode.zip zoopaloola-xcode zoopaloola-xcode.xcodeproj zoopaloola-xcode.xcframework zoopaloola-xcode.pck
+      - name: Publish GitHub release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          token=os.environ['GH_TOKEN']; repo=os.environ['GITHUB_REPOSITORY']
+          def request(url,data,ctype='application/json'):
+              req=urllib.request.Request(url,data=data,headers={'Authorization':'Bearer '+token,'Content-Type':ctype,'Accept':'application/vnd.github+json'})
+              return json.load(urllib.request.urlopen(req))
+          tag='build-'+os.environ['GITHUB_RUN_NUMBER']
+          release=request('https://api.github.com/repos/'+repo+'/releases',json.dumps({'tag_name':tag,'target_commitish':os.environ['GITHUB_SHA'],'name':'Zoopaloola '+tag,'body':'APK und AAB sind Debug-signierte Testversionen. Xcode: eigenes Developer-Team eintragen.','prerelease':True}).encode())
+          for name in ['zoopaloola.apk','zoopaloola.aab','zoopaloola-xcode.zip']:
+              with open('build/'+name,'rb') as f:
+                  request(release['upload_url'].split('{')[0]+'?name='+name,f.read(),'application/octet-stream')
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: zoopaloola-android
