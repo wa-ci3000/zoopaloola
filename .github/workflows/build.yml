@@ -23,7 +23,9 @@ jobs:
           mkdir -p ~/.config
           cp -a /root/.config/godot ~/.config/ 2>/dev/null || true
       - name: Install Android Gradle template
-        run: godot --headless --editor --quit --path . --install-android-build-template
+        run: |
+          mkdir -p android/build
+          unzip -q ~/.local/share/godot/export_templates/4.3.stable/android_source.zip -d android/build
       - name: Export APK
         run: mkdir -p build && godot --headless --verbose --export-debug "Android APK" build/zoopaloola.apk
       - name: Export AAB
