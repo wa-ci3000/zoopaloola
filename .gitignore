@@ -1,0 +1,9 @@
+# Godot
+.godot/
+.tools/
+*.import
+build/
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
