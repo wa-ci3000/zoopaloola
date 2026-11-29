@@ -1,4 +1,3 @@
-# Godot
 .godot/
 .tools/
 *.import
@@ -7,3 +6,4 @@ build/
 *.jks
 *.p12
 *.mobileprovision
+

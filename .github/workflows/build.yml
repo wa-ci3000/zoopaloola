@@ -1,0 +1,55 @@
+name: Build mobile artifacts
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install export templates
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates/4.3.stable
+          mv /root/.local/share/godot/export_templates/4.3.stable/* ~/.local/share/godot/export_templates/4.3.stable/ 2>/dev/null || true
+      - name: Install Android Gradle template
+        run: godot --headless --editor --quit --path . --install-android-build-template
+      - name: Export APK
+        run: mkdir -p build && godot --headless --export-release "Android APK" build/zoopaloola.apk
+      - name: Export AAB
+        run: godot --headless --export-release "Android AAB" build/zoopaloola.aab
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zoopaloola-android
+          path: |
+            build/zoopaloola.apk
+            build/zoopaloola.aab
+          if-no-files-found: error
+
+  ios-project:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.3.0
+          use-dotnet: false
+          include-templates: true
+      - name: Export unsigned Xcode project
+        run: mkdir -p build/ios && godot --headless --export-release "iOS Xcode" build/ios/Zoopaloola.zip
+      - name: Package Xcode project
+        run: cp build/ios/Zoopaloola.zip build/zoopaloola-xcode.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zoopaloola-xcode
+          path: build/zoopaloola-xcode.zip
+          if-no-files-found: error
+
