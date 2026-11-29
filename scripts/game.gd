@@ -65,7 +65,7 @@ func _draw_background() -> void:
         draw_circle(Vector2(x,y), 4.0 + (i%3)*2, Color(0.2,0.75,0.68,0.12))
 
 func _title(text: String, y: float, size := 64) -> void:
-    draw_string(ThemeDB.fallback_font, Vector2(640,y), text, HORIZONTAL_ALIGNMENT_CENTER, 0, size, Color("#ecfff9"))
+    draw_string(ThemeDB.fallback_font, Vector2(0,y), text, HORIZONTAL_ALIGNMENT_CENTER, 1280, size, Color("#ecfff9"))
 
 func _button(rect: Rect2, text: String, accent := Color("#39c8aa")) -> void:
     draw_style_box(_box(accent, 18, 3), rect)
@@ -235,6 +235,7 @@ func _start_game() -> void:
     _say("Wähle ein Tier und ziehe zum Zielen.")
 
 func _simulate(delta: float) -> void:
+    delta = minf(delta, 0.1)
     var substeps := maxi(1, ceili(delta/0.008))
     var dt := delta/substeps
     for step in range(substeps):
