@@ -32,6 +32,8 @@ jobs:
         run: mkdir -p build && godot --headless --verbose --export-debug "Android APK" build/zoopaloola.apk
       - name: Export AAB
         run: godot --headless --verbose --export-debug "Android AAB" build/zoopaloola.aab
+      - name: Export unsigned Xcode project
+        run: godot --headless --verbose --export-debug "iOS Xcode" build/zoopaloola-xcode.zip
       - uses: actions/upload-artifact@v4
         with:
           name: zoopaloola-android
@@ -39,20 +41,6 @@ jobs:
             build/zoopaloola.apk
             build/zoopaloola.aab
           if-no-files-found: error
-
-  ios-project:
-    runs-on: macos-14
-    steps:
-      - uses: actions/checkout@v4
-      - uses: chickensoft-games/setup-godot@v2
-        with:
-          version: 4.3.0
-          use-dotnet: false
-          include-templates: true
-      - name: Export unsigned Xcode project
-        run: mkdir -p build/ios && godot --headless --export-release "iOS Xcode" build/ios/Zoopaloola.zip
-      - name: Package Xcode project
-        run: cp build/ios/Zoopaloola.zip build/zoopaloola-xcode.zip
       - uses: actions/upload-artifact@v4
         with:
           name: zoopaloola-xcode
