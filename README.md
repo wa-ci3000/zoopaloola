@@ -20,7 +20,7 @@ Jeder Push auf `main` und jeder manuell gestartete GitHub-Actions-Lauf erzeugt:
 - `zoopaloola.aab` für Google Play
 - `zoopaloola-xcode.zip` mit dem vollständigen, unsignierten Xcode-Projekt
 
-Die Dateien liegen anschließend im jeweiligen Workflow-Lauf unter **Artifacts**. Für eine App-Store-Veröffentlichung muss das Xcode-Projekt mit dem eigenen Apple Developer Team signiert werden. Für einen produktiven Play-Store-Release sollte in der CI ein eigener Android-Keystore hinterlegt werden; der Standard-Build ist installierbar, aber nicht für eine bestehende Store-App signiert.
+Die Dateien liegen anschließend im jeweiligen Workflow-Lauf unter **Artifacts**. Für eine App-Store-Veröffentlichung muss im Xcode-Projekt die Platzhalter-Team-ID `0000000000` durch das eigene Apple Developer Team ersetzt und das Projekt damit signiert werden. Für einen produktiven Play-Store-Release sollte in der CI ein eigener Android-Keystore hinterlegt werden; der Standard-Build ist installierbar, aber nicht für eine bestehende Store-App signiert.
 
 ## Lokal starten
 
