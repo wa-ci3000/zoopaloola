@@ -25,9 +25,9 @@ jobs:
       - name: Install Android Gradle template
         run: godot --headless --editor --quit --path . --install-android-build-template
       - name: Export APK
-        run: mkdir -p build && godot --headless --export-release "Android APK" build/zoopaloola.apk
+        run: mkdir -p build && godot --headless --export-debug "Android APK" build/zoopaloola.apk
       - name: Export AAB
-        run: godot --headless --export-release "Android AAB" build/zoopaloola.aab
+        run: godot --headless --export-debug "Android AAB" build/zoopaloola.aab
       - uses: actions/upload-artifact@v4
         with:
           name: zoopaloola-android
