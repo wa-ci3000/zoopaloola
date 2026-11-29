@@ -33,7 +33,10 @@ jobs:
       - name: Export AAB
         run: godot --headless --verbose --export-debug "Android AAB" build/zoopaloola.aab
       - name: Export unsigned Xcode project
-        run: godot --headless --verbose --export-debug "iOS Xcode" build/zoopaloola-xcode.zip
+        run: |
+          godot --headless --verbose --export-debug "iOS Xcode" build/zoopaloola-xcode.zip
+          cd build
+          zip -qr zoopaloola-xcode.zip zoopaloola-xcode zoopaloola-xcode.xcodeproj zoopaloola-xcode.xcframework
       - uses: actions/upload-artifact@v4
         with:
           name: zoopaloola-android
