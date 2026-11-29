@@ -20,6 +20,8 @@ jobs:
         run: |
           mkdir -p ~/.local/share/godot/export_templates/4.3.stable
           mv /root/.local/share/godot/export_templates/4.3.stable/* ~/.local/share/godot/export_templates/4.3.stable/ 2>/dev/null || true
+          mkdir -p ~/.config
+          cp -a /root/.config/godot ~/.config/ 2>/dev/null || true
       - name: Install Android Gradle template
         run: godot --headless --editor --quit --path . --install-android-build-template
       - name: Export APK
