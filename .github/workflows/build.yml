@@ -37,29 +37,8 @@ jobs:
           godot --headless --verbose --export-debug "iOS Xcode" build/zoopaloola-xcode.zip
           cd build
           zip -qr zoopaloola-xcode.zip zoopaloola-xcode zoopaloola-xcode.xcodeproj zoopaloola-xcode.xcframework zoopaloola-xcode.pck
-      - uses: actions/upload-artifact@v4
-        with:
-          name: zoopaloola-android
-          path: |
-            build/zoopaloola.apk
-            build/zoopaloola.aab
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: zoopaloola-xcode
-          path: build/zoopaloola-xcode.zip
-          if-no-files-found: error
-
-  release:
-    if: github.event_name != 'pull_request'
-    needs: android
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          path: dist
-          merge-multiple: true
       - uses: softprops/action-gh-release@v2
+        if: github.event_name != 'pull_request'
         with:
           tag_name: build-${{ github.run_number }}
           target_commitish: ${{ github.sha }}
@@ -67,6 +46,6 @@ jobs:
           body: Android-Testversionen mit Debug-Signatur. Im Xcode-Projekt das eigene Team auswählen.
           fail_on_unmatched_files: true
           files: |
-            dist/zoopaloola.apk
-            dist/zoopaloola.aab
-            dist/zoopaloola-xcode.zip
+            build/zoopaloola.apk
+            build/zoopaloola.aab
+            build/zoopaloola-xcode.zip
